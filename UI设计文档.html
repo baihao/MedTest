@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医疗检验报告处理App - UI设计文档</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
+            line-height: 1.5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f2f2f7;
+            color: #000;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .phone-frame {
+            width: 320px;
+            height: 640px;
+            border: 3px solid #000;
+            border-radius: 30px;
+            background: white;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .status-bar {
+            height: 24px;
+            background: #000;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-bar {
+            height: 56px;
+            background: #f8f9fa;
+            border-bottom: 0.5px solid #c6c6c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 17px;
+            color: #000;
+            position: relative;
+        }
+        
+        .nav-button {
+            position: absolute;
+            color: #007AFF;
+            font-size: 17px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        
+        .nav-button.left {
+            left: 16px;
+        }
+        
+        .nav-button.right {
+            right: 16px;
+        }
+        
+        .content {
+            padding: 16px;
+            height: calc(640px - 24px - 56px - 83px);
+            overflow-y: auto;
+            background: #f2f2f7;
+        }
+        
+        .button {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 17px;
+            margin: 8px;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+            min-height: 44px;
+            box-sizing: border-box;
+            line-height: 20px;
+        }
+        
+        .button.secondary {
+            background: #f2f2f7;
+            color: #007AFF;
+            border: 1px solid #c6c6c8;
+        }
+        
+        .button.large {
+            width: calc(100% - 32px);
+            margin: 16px 16px;
+            max-width: 280px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .list-item {
+            background: white;
+            border-radius: 12px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        
+        .list-item-content {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 0.5px solid #f2f2f7;
+        }
+        
+        .list-item-content:last-child {
+            border-bottom: none;
+        }
+        
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .step-number {
+            background: #007AFF;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            background: #e8f4fd;
+            margin: 12px 0;
+            padding: 16px;
+            border-left: 4px solid #007AFF;
+            border-radius: 8px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        
+        h2 {
+            color: #1d1d1f;
+            border-bottom: 2px solid #007AFF;
+            padding-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        h3 {
+            color: #007AFF;
+            margin-top: 24px;
+            font-weight: 600;
+        }
+        
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .status-indicator.completed {
+            background: #34C759;
+            color: white;
+        }
+        
+        .status-indicator.processing {
+            background: #FF9500;
+            border: 2px solid #FF9500;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #007AFF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .thumbnail {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: #f2f2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .input-field {
+            width: calc(100% - 32px);
+            padding: 12px 16px;
+            border: 1px solid #c6c6c8;
+            border-radius: 10px;
+            font-size: 17px;
+            margin: 8px 16px;
+            background: white;
+            min-height: 44px;
+            box-sizing: border-box;
+            max-width: 280px;
+        }
+        
+        .tab-bar {
+            height: 83px;
+            background: #f8f9fa;
+            border-top: 0.5px solid #c6c6c8;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding-top: 8px;
+        }
+        
+        .section-header {
+            color: #6d6d70;
+            font-size: 13px;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin: 16px 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .search-bar {
+            background: #f2f2f7;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 8px 16px 16px 16px;
+            border: none;
+            font-size: 17px;
+            color: #000;
+            width: calc(100% - 64px);
+            min-height: 44px;
+            box-sizing: border-box;
+            max-width: 280px;
+        }
+        
+        .search-bar::placeholder {
+            color: #8e8e93;
+        }
+        
+        .grouped-section {
+            margin: 16px 0;
+        }
+        
+        .section-title {
+            color: #6d6d70;
+            font-size: 13px;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin: 16px 16px 8px 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        .grouped-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 16px;
+        }
+        
+        .list-row {
+            padding: 12px 16px;
+            border-bottom: 0.5px solid #f2f2f7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 44px;
+        }
+        
+        .list-row:last-child {
+            border-bottom: none;
+        }
+        
+        .list-row.selected {
+            background: #f8f9fa;
+        }
+        
+        .checkmark {
+            color: #007AFF;
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .row-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        
+        .row-title {
+            font-size: 17px;
+            font-weight: 400;
+            color: #000;
+        }
+        
+        .row-subtitle {
+            font-size: 15px;
+            color: #6d6d70;
+            margin-top: 2px;
+        }
+        
+        .date-picker-container {
+            background: white;
+            border-radius: 12px;
+            margin: 16px;
+            overflow: hidden;
+        }
+        
+        .date-picker-row {
+            padding: 12px 16px;
+            border-bottom: 0.5px solid #f2f2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .date-picker-row:last-child {
+            border-bottom: none;
+        }
+        
+        .date-input {
+            background: none;
+            border: none;
+            font-size: 17px;
+            color: #007AFF;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>医疗检验报告处理App</h1>
+        <p>iOS风格UI设计文档</p>
+    </div>
+
+    <div class="section">
+        <h2>📱 App概述</h2>
+        <ul class="feature-list">
+            <li><strong>批量拍照上传</strong> - 使用iOS相机和相册批量选择医疗检验报告</li>
+            <li><strong>智能信息提取</strong> - 自动识别并提取检验项目信息</li>
+            <li><strong>结果校对</strong> - 人工校验和修正提取结果</li>
+            <li><strong>数据导出</strong> - 按条件筛选导出检验数据</li>
+            <li><strong>文档生成</strong> - 生成CSV/Excel格式文档</li>
+            <li><strong>系统分享</strong> - 使用iOS原生分享功能</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🔄 基本工作流程</h2>
+        <div class="workflow-step">
+            <div class="step-number">1</div>
+            <div>用户登录或注册账号</div>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">2</div>
+            <div>查看或创建工作空间</div>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">3</div>
+            <div>选择照片自动上传处理</div>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">4</div>
+            <div>校核提取结果</div>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">5</div>
+            <div>设置导出条件</div>
+        </div>
+        <div class="workflow-step">
+            <div class="step-number">6</div>
+            <div>预览和分享文档</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎨 界面设计</h2>
+        
+        <div class="grid">
+            <div>
+                <h3>1. 登录页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">医疗检验助手</div>
+                    <div class="content">
+                        <div style="text-align: center; padding: 60px 0 40px 0;">
+                            <div style="font-size: 64px; margin-bottom: 20px;">🏥</div>
+                            <h2 style="margin: 0; border: none; color: #1d1d1f;">欢迎使用</h2>
+                            <p style="color: #6d6d70; margin: 8px 0;">安全便捷的检验报告管理</p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center;">
+                            <input type="text" placeholder="手机号" class="input-field">
+                            <input type="password" placeholder="密码" class="input-field">
+                            <div class="button large">登录</div>
+                        </div>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <a href="#" style="color: #007AFF; text-decoration: none;">还没有账号？立即注册</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>输入手机号和密码登录</li>
+                        <li>新用户点击注册链接创建账号</li>
+                        <li>支持Face ID/Touch ID快速登录</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3>2. 工作空间列表</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        我的工作空间
+                        <div class="nav-button right">注销</div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; justify-content: center;">
+                            <div class="button large">+ 创建新工作空间</div>
+                        </div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div style="font-size: 24px; margin-right: 12px;">📋</div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">体检报告2024</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">12个化验单 • 2024-01-15</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator completed">✓</div>
+                            </div>
+                        </div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div style="font-size: 24px; margin-right: 12px;">🩺</div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">住院检查</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">8个化验单 • 2024-02-01</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator processing">
+                                    <div class="loading-spinner"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div style="font-size: 24px; margin-right: 12px;">💊</div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">复查报告</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">5个化验单 • 2024-02-10</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator completed">✓</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>查看所有已创建的工作空间</li>
+                        <li>点击工作空间进入详情页面</li>
+                        <li>创建新工作空间并命名</li>
+                        <li>右上角注销按钮退出登录</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <h3>3. 工作空间详情</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 返回</div>
+                        体检报告2024
+                        <div class="nav-button right">导出</div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; justify-content: center;">
+                            <div class="button large">📷 添加化验单</div>
+                        </div>
+                        
+                        <div class="section-header">化验单列表</div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div class="thumbnail">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI0Y4RjlGQSIvPgo8cGF0aCBkPSJNMTIgMTZIMjhNMTIgMjBIMjhNMTIgMjRIMjQiIHN0cm9rZT0iIzZENkQ3MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="化验单缩略图" style="width: 40px; height: 40px;">
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">血常规检查</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">张三 • 2024-01-15</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator completed">✓</div>
+                            </div>
+                        </div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div class="thumbnail">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI0Y4RjlGQSIvPgo8cGF0aCBkPSJNMTIgMTZIMjhNMTIgMjBIMjhNMTIgMjRIMjQiIHN0cm9rZT0iIzZENkQ3MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="化验单缩略图" style="width: 40px; height: 40px;">
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">正在提取中...</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">李四 • 2024-01-16</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator processing">
+                                    <div class="loading-spinner"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div style="display: flex; align-items: center;">
+                                    <div class="thumbnail">
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iI0Y4RjlGQSIvPgo8cGF0aCBkPSJNMTIgMTZIMjhNMTIgMjBIMjhNMTIgMjRIMjQiIHN0cm9rZT0iIzZENkQ3MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+" alt="化验单缩略图" style="width: 40px; height: 40px;">
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 17px;">尿常规检查</div>
+                                        <div style="color: #6d6d70; font-size: 15px;">王五 • 2024-01-17</div>
+                                    </div>
+                                </div>
+                                <div class="status-indicator completed">✓</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>点击"添加化验单"调用iOS相机/相册</li>
+                        <li>选择的照片自动上传并显示缩略图</li>
+                        <li>提取中显示转圈loading，完成显示✓</li>
+                        <li>右上角"导出"按钮进入导出页面</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3>4. 结果校核页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 返回</div>
+                        校核结果
+                        <div class="nav-button right">保存</div>
+                    </div>
+                    <div class="content">
+                        <div style="background: white; border-radius: 12px; margin-bottom: 16px; overflow: hidden;">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjg4IiBoZWlnaHQ9IjE2MCIgdmlld0JveD0iMCAwIDI4OCAxNjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyODgiIGhlaWdodD0iMTYwIiBmaWxsPSIjRjhGOUZBIi8+CjxwYXRoIGQ9Ik0xMzYgNjRIMTU2TTEzNiA4MEgxNTZNMjQgOTZIMjQiIHN0cm9rZT0iIzZENkQ3MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHRleHQgeD0iMTQ0IiB5PSIxMjQiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM2RDZENzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm9yZGVyIElEPC90ZXh0Pgo8L3N2Zz4=" alt="化验单图片" style="width: 100%; height: 160px; object-fit: cover;">
+                        </div>
+                        
+                        <div class="section-header">患者信息</div>
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <span style="color: #6d6d70;">姓名</span>
+                                <input type="text" value="张三" style="border: none; background: none; text-align: right; font-size: 17px; width: 100px;">
+                            </div>
+                            <div class="list-item-content">
+                                <span style="color: #6d6d70;">检验日期</span>
+                                <input type="date" value="2024-01-15" style="border: none; background: none; text-align: right; font-size: 17px;">
+                            </div>
+                        </div>
+                        
+                        <div class="section-header">检验项目</div>
+                        <div class="list-item">
+                            <div class="list-item-content">
+                                <div>
+                                    <div style="font-weight: 600;">白细胞</div>
+                                    <div style="color: #6d6d70; font-size: 15px;">10⁹/L</div>
+                                </div>
+                                <input type="text" value="6.8" style="border: none; background: none; text-align: right; font-size: 17px; width: 60px;">
+                            </div>
+                            <div class="list-item-content">
+                                <div>
+                                    <div style="font-weight: 600;">红细胞</div>
+                                    <div style="color: #6d6d70; font-size: 15px;">10¹²/L</div>
+                                </div>
+                                <input type="text" value="4.5" style="border: none; background: none; text-align: right; font-size: 17px; width: 60px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>上方显示化验单原图</li>
+                        <li>下方分组显示提取的信息</li>
+                        <li>可编辑患者信息和检验数据</li>
+                        <li>右上角"保存"按钮保存修改</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <h3>5. 导出设置页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 返回</div>
+                        导出数据
+                        <div class="nav-button right">导出</div>
+                    </div>
+                    <div class="content">
+                        <div class="grouped-section">
+                            <div class="section-title">筛选条件</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">患者选择</div>
+                                        <div class="row-subtitle">3个患者已选择</div>
+                                    </div>
+                                    <div style="color: #c7c7cc; font-size: 17px;">›</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">检验项目</div>
+                                        <div class="row-subtitle">5个项目已选择</div>
+                                    </div>
+                                    <div style="color: #c7c7cc; font-size: 17px;">›</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">时间范围</div>
+                                        <div class="row-subtitle">2024-01-01 至 2024-02-29</div>
+                                    </div>
+                                    <div style="color: #c7c7cc; font-size: 17px;">›</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">导出设置</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <span style="font-size: 17px; color: #000;">文件名称</span>
+                                    <input type="text" value="检验报告汇总_2024" style="border: none; background: none; text-align: right; font-size: 17px; width: 160px; color: #007AFF;">
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">文件格式</div>
+                                        <div class="row-subtitle">Excel格式 (.xlsx)</div>
+                                    </div>
+                                    <div style="color: #c7c7cc; font-size: 17px;">›</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">预览信息</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">包含患者</span>
+                                    <span style="color: #000;">3人</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">检验项目</span>
+                                    <span style="color: #000;">5项</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">预计数据条数</span>
+                                    <span style="color: #000;">约50条</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">预计文件大小</span>
+                                    <span style="color: #000;">约128KB</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>点击"患者选择"进入患者选择页面</li>
+                        <li>点击"检验项目"进入项目选择页面</li>
+                        <li>点击"时间范围"设置导出时间</li>
+                        <li>编辑文件名称和选择格式</li>
+                        <li>右上角"导出"按钮生成文档</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3>7. 患者选择页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 导出</div>
+                        选择患者
+                        <div class="nav-button right">完成</div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; justify-content: center;">
+                            <input type="text" placeholder="搜索患者姓名" class="search-bar">
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">已选择 (3)</div>
+                            <div class="grouped-list">
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">张三</div>
+                                        <div class="row-subtitle">5个检验报告</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">李四</div>
+                                        <div class="row-subtitle">3个检验报告</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">王五</div>
+                                        <div class="row-subtitle">2个检验报告</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">其他患者</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">赵六</div>
+                                        <div class="row-subtitle">1个检验报告</div>
+                                    </div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">孙七</div>
+                                        <div class="row-subtitle">4个检验报告</div>
+                                    </div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">周八</div>
+                                        <div class="row-subtitle">2个检验报告</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>使用搜索栏快速查找患者</li>
+                        <li>点击患者行来选择/取消选择</li>
+                        <li>已选择的患者会显示蓝色对钩</li>
+                        <li>分组显示已选择和其他患者</li>
+                        <li>右上角"完成"返回导出页面</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3>8. 检验项目选择页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 导出</div>
+                        选择检验项目
+                        <div class="nav-button right">完成</div>
+                    </div>
+                    <div class="content">
+                        <div style="display: flex; justify-content: center;">
+                            <input type="text" placeholder="搜索检验项目" class="search-bar">
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">血常规</div>
+                            <div class="grouped-list">
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">白细胞计数</div>
+                                        <div class="row-subtitle">WBC</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">红细胞计数</div>
+                                        <div class="row-subtitle">RBC</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">血红蛋白</div>
+                                        <div class="row-subtitle">HGB</div>
+                                    </div>
+                                </div>
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">血小板计数</div>
+                                        <div class="row-subtitle">PLT</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">肝功能</div>
+                            <div class="grouped-list">
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">丙氨酸转氨酶</div>
+                                        <div class="row-subtitle">ALT</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">天门冬氨酸转氨酶</div>
+                                        <div class="row-subtitle">AST</div>
+                                    </div>
+                                </div>
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">总胆红素</div>
+                                        <div class="row-subtitle">TBIL</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">尿常规</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">尿蛋白</div>
+                                        <div class="row-subtitle">PRO</div>
+                                    </div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">尿糖</div>
+                                        <div class="row-subtitle">GLU</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>按检验类别分组显示项目</li>
+                        <li>使用搜索栏查找特定项目</li>
+                        <li>点击项目行来选择/取消选择</li>
+                        <li>显示检验项目的中文名和缩写</li>
+                        <li>支持多选，已选项目显示对钩</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <h3>9. 时间范围选择页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 导出</div>
+                        选择时间范围
+                        <div class="nav-button right">完成</div>
+                    </div>
+                    <div class="content">
+                        <div class="date-picker-container">
+                            <div class="date-picker-row">
+                                <span style="font-size: 17px; color: #000;">开始日期</span>
+                                <input type="date" value="2024-01-01" class="date-input">
+                            </div>
+                            <div class="date-picker-row">
+                                <span style="font-size: 17px; color: #000;">结束日期</span>
+                                <input type="date" value="2024-02-29" class="date-input">
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">快速选择</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-title">最近7天</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-title">最近30天</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-title">最近3个月</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-title">最近6个月</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-title">今年</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-title">全部时间</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">选择说明</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title" style="color: #6d6d70; font-size: 15px;">
+                                            将导出所选时间范围内的所有检验报告数据。请确保开始日期不晚于结束日期。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>使用iOS原生日期选择器设定时间</li>
+                        <li>提供快速选择常用时间范围</li>
+                        <li>自动验证日期范围的有效性</li>
+                        <li>显示当前选择的时间跨度</li>
+                        <li>右上角"完成"确认时间选择</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3>10. 文档预览页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 导出</div>
+                        检验报告汇总
+                        <div class="nav-button right">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.125 7.5625H11.6875V2.75H7.5625V7.5625H4.125L11 14.4375L17.875 7.5625H15.125ZM4.125 16.5H17.875V18.5625H4.125V16.5Z" fill="#007AFF"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="content">
+                        <div class="grouped-section">
+                            <div class="section-title">文档信息</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">文件名</span>
+                                    <span style="color: #000;">检验报告汇总_2024.xlsx</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">文件大小</span>
+                                    <span style="color: #000;">128KB</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">包含患者</span>
+                                    <span style="color: #000;">3人</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">检验项目</span>
+                                    <span style="color: #000;">5项</span>
+                                </div>
+                                <div class="list-row">
+                                    <span style="color: #6d6d70;">数据条数</span>
+                                    <span style="color: #000;">50条</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">数据预览</div>
+                            <div style="background: white; border-radius: 12px; margin: 0 16px; padding: 16px; overflow-x: auto;">
+                                <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                                    <thead>
+                                        <tr style="background: #f8f9fa;">
+                                            <th style="padding: 8px; text-align: left; border-bottom: 1px solid #f2f2f7;">患者</th>
+                                            <th style="padding: 8px; text-align: left; border-bottom: 1px solid #f2f2f7;">日期</th>
+                                            <th style="padding: 8px; text-align: left; border-bottom: 1px solid #f2f2f7;">白细胞</th>
+                                            <th style="padding: 8px; text-align: left; border-bottom: 1px solid #f2f2f7;">红细胞</th>
+                                            <th style="padding: 8px; text-align: left; border-bottom: 1px solid #f2f2f7;">血小板</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">张三</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">01-15</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">6.8</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">4.5</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">350</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">李四</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">01-16</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">7.2</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">4.8</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">280</td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">王五</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">01-17</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">5.9</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">4.2</td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #f2f2f7;">320</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="5" style="padding: 12px; text-align: center; color: #6d6d70; font-style: italic;">... 还有 47 行数据</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>显示生成文档的基本信息</li>
+                        <li>预览数据表格，患者为行，检验项目为列</li>
+                        <li>右上角分享图标调用iOS原生分享</li>
+                        <li>支持水平滚动查看更多列</li>
+                        <li>显示数据统计和预览前几行</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <div>
+                <h3>11. 文件格式选择页面</h3>
+                <div class="phone-frame">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>🔋100%</span>
+                    </div>
+                    <div class="nav-bar">
+                        <div class="nav-button left">← 导出</div>
+                        选择文件格式
+                        <div class="nav-button right">完成</div>
+                    </div>
+                    <div class="content">
+                        <div class="grouped-section">
+                            <div class="section-title">文件格式</div>
+                            <div class="grouped-list">
+                                <div class="list-row selected">
+                                    <div class="row-content">
+                                        <div class="row-title">Excel格式</div>
+                                        <div class="row-subtitle">.xlsx - 支持复杂格式和公式</div>
+                                    </div>
+                                    <div class="checkmark">✓</div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title">CSV格式</div>
+                                        <div class="row-subtitle">.csv - 纯文本，通用性强</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grouped-section">
+                            <div class="section-title">格式说明</div>
+                            <div class="grouped-list">
+                                <div class="list-row">
+                                    <div class="row-content">
+                                        <div class="row-title" style="color: #6d6d70; font-size: 15px;">
+                                            Excel格式支持更丰富的数据展示，包括格式化、图表等功能。CSV格式为纯文本，兼容性更好，可以在任何表格软件中打开。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <strong>操作说明：</strong>
+                    <ul>
+                        <li>选择合适的文件导出格式</li>
+                        <li>Excel格式功能更丰富</li>
+                        <li>CSV格式兼容性更好</li>
+                        <li>右上角"完成"确认格式选择</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎯 关键特性说明</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>智能识别</h3>
+                <p>采用OCR技术自动识别化验单内容，支持多种检验报告格式，准确提取患者信息、检验项目、数值和单位等关键数据。</p>
+            </div>
+            
+            <div class="card">
+                <h3>批量处理</h3>
+                <p>支持一次性拍摄多张化验单，批量上传处理，大大提高工作效率，适合处理大量检验报告的场景。</p>
+            </div>
+            
+            <div class="card">
+                <h3>数据校验</h3>
+                <p>提供人工校验界面，用户可以对照原图修正AI提取的结果，确保数据的准确性和完整性。</p>
+            </div>
+            
+            <div class="card">
+                <h3>灵活导出</h3>
+                <p>支持按患者、检验项目、时间等多维度筛选数据，生成Excel或CSV格式文档，满足不同的数据分析需求。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 设计规范</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>色彩规范</h3>
+                <ul>
+                    <li><strong>主色调：</strong> #007AFF (科技蓝)</li>
+                    <li><strong>辅助色：</strong> #5856D6 (深紫)</li>
+                    <li><strong>成功色：</strong> #34C759 (绿色)</li>
+                    <li><strong>警告色：</strong> #FF9500 (黄色)</li>
+                    <li><strong>背景色：</strong> #f2f2f7 (浅灰)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>字体规范</h3>
+                <ul>
+                    <li><strong>系统字体：</strong> -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text'</li>
+                    <li><strong>标题字号：</strong> 18px, 16px, 14px</li>
+                    <li><strong>正文字号：</strong> 14px, 12px</li>
+                    <li><strong>行间距：</strong> 1.5倍</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>组件规范</h3>
+                <ul>
+                    <li><strong>按钮圆角：</strong> 12px</li>
+                    <li><strong>卡片圆角：</strong> 16px</li>
+                    <li><strong>输入框高度：</strong> 44px</li>
+                    <li><strong>间距单位：</strong> 8px 的倍数</li>
+                    <li><strong>阴影：</strong> 0 1px 3px rgba(0,0,0,0.1)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>交互规范</h3>
+                <ul>
+                    <li><strong>点击反馈：</strong> 0.2s 缓动动画</li>
+                    <li><strong>页面切换：</strong> 滑动转场效果</li>
+                    <li><strong>加载状态：</strong> 统一的加载指示器</li>
+                    <li><strong>错误提示：</strong> Toast 消息提示</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 技术要求</h2>
+        
+        <div class="card">
+            <h3>兼容性要求</h3>
+            <ul>
+                <li>iOS 12.0+ / Android 8.0+</li>
+                <li>支持主流屏幕尺寸 (4.7" - 6.7")</li>
+                <li>适配深色模式</li>
+                <li>支持横竖屏切换</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>性能要求</h3>
+            <ul>
+                <li>应用启动时间 < 3秒</li>
+                <li>页面切换流畅度 ≥ 60fps</li>
+                <li>图片上传压缩优化</li>
+                <li>离线缓存关键数据</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 50px; color: #666; border-top: 1px solid #eee; padding-top: 20px;">
+        <p>医疗检验报告处理App UI设计文档</p>
+        <p>版本: 1.0 | 更新时间: 2024年2月</p>
+    </footer>
+</body>
+</html> 

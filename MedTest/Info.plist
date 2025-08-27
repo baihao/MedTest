@@ -15,11 +15,13 @@
 					<string>Default Configuration</string>
 					<key>UISceneDelegateClassName</key>
 					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-					<key>UISceneStoryboardFile</key>
-					<string>Main</string>
 				</dict>
 			</array>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>此应用需要访问相机来拍摄化验单照片进行OCR识别</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>此应用需要访问照片库来选择化验单照片进行OCR识别</string>
 </dict>
 </plist>
